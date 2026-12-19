@@ -1,0 +1,700 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Муклинов Сергей Хасанович — Судебный и арбитражный юрист в Иркутске</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #b45309;
+            --accent-hover: #92400e;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        /* Инициалы С.Х. теперь контрастного белого цвета */
+        .logo span {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--white);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 85px 0 70px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 18px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            max-width: 620px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.98rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #64748b;
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--white);
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 32px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .photo-wrapper {
+            position: relative;
+            width: 156px;
+            height: 156px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            border: 3px solid #f59e0b;
+            background-color: #334155;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lawyer-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%;
+            display: block;
+        }
+
+        .photo-upload-fallback {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            font-size: 0.78rem;
+            color: #e2e8f0;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .photo-upload-fallback:hover {
+            background-color: #475569;
+        }
+
+        .stats-bar {
+            background-color: var(--white);
+            border-bottom: 1px solid #e2e8f0;
+            padding: 35px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .stat-item span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        section {
+            padding: 75px 0;
+        }
+
+        .bg-light {
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            font-size: 1.95rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .case-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .case-tag {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .case-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .case-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .prices-list {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .price-row:last-child {
+            border-bottom: none;
+        }
+
+        .price-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .price-desc {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .price-val {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.05rem;
+            white-space: nowrap;
+            margin-left: 20px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .contact-info-item {
+            margin-bottom: 20px;
+        }
+
+        .contact-info-item strong {
+            display: block;
+            color: var(--primary);
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .contact-info-item span, .contact-info-item a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.02rem;
+        }
+
+        .contact-info-item a:hover {
+            color: var(--accent);
+        }
+
+        .direct-contact-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .direct-contact-card h3 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .direct-contact-card p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .action-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-secondary {
+            display: block;
+            padding: 13px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.96rem;
+            text-align: center;
+            background-color: #f1f5f9;
+            color: var(--primary);
+            border: 1px solid #cbd5e1;
+            transition: background-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+
+        footer {
+            background-color: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 {
+                font-size: 1.95rem;
+            }
+            nav ul {
+                display: none;
+            }
+            .price-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            .price-val {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">МУКЛИНОВ <span>С.Х.</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#services">Специализация</a></li>
+                    <li><a href="#cases">Практика</a></li>
+                    <li><a href="#prices">Стоимость</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="badge">Судебный и арбитражный юрист • Иркутск</div>
+                <h1>Защита бизнеса и граждан в арбитражных судах и судах общей юрисдикции</h1>
+                <p>Честная оценка перспектив до начала процесса. Представительство в Иркутске, апелляционных и кассационных инстанциях (4 ААС, АС ВСО, Восьмой КСОЮ).</p>
+                <div class="hero-actions">
+                    <a href="#contacts" class="btn">Связаться для разбора дела</a>
+                    <a href="tel:+79501417582" class="btn btn-outline">+7 (950) 141-75-82</a>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="photo-wrapper">
+                    <img src="photo.jpg" alt="Муклинов Сергей Хасанович" class="lawyer-photo" id="lawyerImg" onerror="showPhotoFallback()">
+                    <label for="photoInput" class="photo-upload-fallback" id="photoFallback">
+                        <span>Нажмите, чтобы выбрать фото</span>
+                    </label>
+                    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPreviewPhoto(event)">
+                </div>
+                <h3 style="margin-bottom: 6px;">Муклинов Сергей Хасанович</h3>
+                <p style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 0;">Выпускник БГУЭП (2008 г.). Специалист по строительным, арбитражным и банкротным спорам</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <strong>18+ лет</strong>
+                <span>непрерывной судебной практики</span>
+            </div>
+            <div class="stat-item">
+                <strong>1 414+</strong>
+                <span>проведенных судебных процессов</span>
+            </div>
+            <div class="stat-item">
+                <strong>4.7 / 5.0</strong>
+                <span>рейтинг по отзывам доверителей</span>
+            </div>
+            <div class="stat-item">
+                <strong>0 ₽</strong>
+                <span>первичная устная консультация</span>
+            </div>
+        </div>
+    </div>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Направления судебной защиты</h2>
+            <p class="section-subtitle">Глубокая работа с доказательной базой, судебными экспертизами и процессуальными сроками</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Строительные споры и недвижимость</h3>
+                    <p>Взыскание компенсаций за строительные дефекты домов и ремонта (свыше 1–1,7 млн ₽), защита подрядчиков от необоснованных исков, земельные и межевые споры.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Арбитраж и защита бизнеса</h3>
+                    <p>Споры по договорам строительного подряда и госконтрактам (44-ФЗ), взыскание дебиторской задолженности, оспаривание одностороннего отказа от договора.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Банкротство и субсидиарка</h3>
+                    <p>Защита руководителей и учредителей от привлечения к субсидиарной ответственности, сопровождение банкротства граждан и организаций, оспаривание сделок.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Обжалование судебных актов</h3>
+                    <p>Подготовка апелляционных, кассационных и частных жалоб. Блокирование неправомерных промежуточных определений судов первой инстанции.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Гражданские и автоспоры</h3>
+                    <p>Возмещение ущерба после ДТП, споры со страховыми компаниями, защита прав потребителей и сложные имущественные споры граждан.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Правовой аудит для ИП и ООО</h3>
+                    <p>Проверка контрагентов, разработка безопасных договоров, досудебное претензионное урегулирование для возврата долгов без суда.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cases" class="bg-light">
+        <div class="container">
+            <h2 class="section-title">Реальная судебная практика</h2>
+            <p class="section-subtitle">Примеры процессуальных решений, защитивших интересы клиентов</p>
+
+            <div class="cases-grid">
+                <div class="case-card">
+                    <span class="case-tag">Арбитраж • Банкротство</span>
+                    <h4>Защита от субсидиарной ответственности на 1,7 млн ₽</h4>
+                    <p>В Четвертом арбитражном апелляционном суде доказана добросовестность действий руководителя за три года хозяйственной деятельности. Личные активы доверителя сохранены.</p>
+                </div>
+                <div class="case-card">
+                    <span class="case-tag">Иркутский областной суд • Дело № 33-9499/2026</span>
+                    <h4>Отмена незаконного определения по частной жалобе</h4>
+                    <p>Своевременное обжалование промежуточного акта позволило полностью отменить определение районного суда и разрешить процессуальный вопрос в пользу доверителя.</p>
+                </div>
+                <div class="case-card">
+                    <span class="case-tag">Земельные и строительные споры</span>
+                    <h4>Восстановление границ и взыскание за дефекты</h4>
+                    <p>Постановка корректных вопросов перед землеустроительной и строительно-технической экспертизами позволила доказать нарушения и выиграть споры в судах общей юрисдикции.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="prices">
+        <div class="container">
+            <h2 class="section-title">Ориентировочная стоимость услуг</h2>
+            <p class="section-subtitle">Точная цена фиксируется в договоре после изучения документов и оценки объема работы</p>
+
+            <div class="prices-list">
+                <div class="price-row">
+                    <div class="price-name">
+                        Первичная устная консультация и экспресс-анализ
+                        <span class="price-desc">Разбор ситуации, оценка перспектив дела и выработка стратегии</span>
+                    </div>
+                    <div class="price-val">Бесплатно</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">
+                        Досудебное урегулирование и процессуальные документы
+                        <span class="price-desc">Подготовка претензий, исковых заявлений, отзывов и ходатайств</span>
+                    </div>
+                    <div class="price-val">от 10 000 ₽</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">
+                        Судебное представительство (гражданские и арбитражные споры)
+                        <span class="price-desc">Ведение дела в суде первой инстанции под ключ</span>
+                    </div>
+                    <div class="price-val">от 30 000 ₽</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">
+                        Апелляционное и кассационное обжалование
+                        <span class="price-desc">Подготовка жалобы и участие в заседаниях вышестоящих судов</span>
+                    </div>
+                    <div class="price-val">от 30 000 ₽</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">
+                        Банкротство граждан и юридических лиц под ключ
+                        <span class="price-desc">Полное сопровождение процедуры до списания долгов или защиты активов</span>
+                    </div>
+                    <div class="price-val">от 100 000 ₽</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="bg-light">
+        <div class="container">
+            <h2 class="section-title">Контакты и запись на прием</h2>
+            <p class="section-subtitle">Выберите удобный способ связи — обсудим ситуацию и наметим план действий</p>
+
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-info-item">
+                        <strong>Адрес офиса в Иркутске:</strong>
+                        <span>ул. Сергеева, 3/7С, ТЦ «Осиповский», 5 этаж, офис 510 (Свердловский район)</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <strong>Телефон:</strong>
+                        <a href="tel:+79501417582">+7 (950) 141-75-82</a>
+                    </div>
+                    <div class="contact-info-item">
+                        <strong>Электронная почта:</strong>
+                        <a href="mailto:s000500@yandex.ru">s000500@yandex.ru</a>
+                    </div>
+                    <div class="contact-info-item">
+                        <strong>География работы:</strong>
+                        <span>Иркутск, Иркутская область (включая выезды по региону), а также онлайн-участие в арбитражных судах РФ</span>
+                    </div>
+                </div>
+
+                <div class="direct-contact-card">
+                    <h3>Прямая связь с юристом</h3>
+                    <p>Напишите в мессенджер, отправьте документы на почту или позвоните напрямую — первичная оценка ситуации проводится бесплатно.</p>
+                    <div class="action-stack">
+                        <a href="tel:+79501417582" class="btn">Позвонить: +7 (950) 141-75-82</a>
+                        <a href="https://wa.me" target="_blank" class="btn-secondary">Написать в WhatsApp</a>
+                        <a href="https://t.me" target="_blank" class="btn-secondary">Написать в Telegram</a>
+                        <a href="mailto:s000500@yandex.ru?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D1%8E%D1%80%D0%B8%D1%81%D1%82%D0%B0" class="btn-secondary">Отправить письмо на s000500@yandex.ru</a>
+                        <a href="https://tenchat.ru" target="_blank" class="btn-secondary">Профиль в TenChat</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Судебный юрист Муклинов Сергей Хасанович (г. Иркутск). Все права защищены.</p>
+            <p style="font-size: 0.8rem; margin-top: 6px; color: #64748b;">Сайт не осуществляет сбор и хранение персональных данных посетителей. Информация не является публичной офертой (ст. 437 ГК РФ).</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPhotoFallback() {
+            document.getElementById('lawyerImg').style.display = 'none';
+            document.getElementById('photoFallback').style.display = 'flex';
+        }
+
+        function loadPreviewPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('lawyerImg');
+                img.src = e.target.result;
+                img.style.display = 'block';
+                document.getElementById('photoFallback').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+
+</body>
+</html>
